@@ -1,8 +1,12 @@
 import { useState } from "react";
+import type { FoodItem } from "../types/FoodItem";
 
-function MenuItem(props) {
+interface MenuItemProps {
+    foodItems: FoodItem;
+}
 
-    const { foodItems } = props;
+function MenuItem({ foodItems }: MenuItemProps) {
+
     const {itemName, description, foodImage, price } = foodItems;
 
     const [isFavorite, setIsFavorite] = useState(foodItems.isFavorite);
